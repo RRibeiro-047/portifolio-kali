@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 230 15% 1.5%;
+    --foreground: 0 0% 100%;
+
+    --card: 230 10% 4%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 230 10% 4%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 155 100% 50%;
+    --primary-foreground: 230 15% 1.5%;
+
+    --secondary: 220 80% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 230 10% 8%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 155 100% 50%;
+    --accent-foreground: 230 15% 1.5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.08;
+    --ring: 155 100% 50%;
+
+    --radius: 0.5rem;
+
+    --surface: 0 0% 100% / 0.03;
+    --cyber: 220 100% 50%;
+    --neon-glow: 0 0 20px hsla(155, 100%, 50%, 0.4), 0 0 60px hsla(155, 100%, 50%, 0.1);
+    --cyber-glow: 0 0 20px hsla(220, 100%, 50%, 0.3), 0 0 60px hsla(220, 100%, 50%, 0.1);
+
+    --sidebar-background: 230 10% 4%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-primary: 155 100% 50%;
+    --sidebar-primary-foreground: 230 15% 1.5%;
+    --sidebar-accent: 230 10% 8%;
+    --sidebar-accent-foreground: 0 0% 90%;
+    --sidebar-border: 0 0% 100% / 0.08;
+    --sidebar-ring: 155 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::selection {
+    background: hsla(155, 100%, 50%, 0.2);
+    color: hsl(0, 0%, 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient-neon {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(155, 100%, 50%), hsl(180, 100%, 50%));
+  }
+
+  .text-gradient-cyber {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(220, 100%, 50%), hsl(260, 100%, 60%));
+  }
+
+  .glass {
+    background: hsla(230, 10%, 4%, 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(0, 0%, 100%, 0.08);
+  }
+
+  .glow-neon {
+    box-shadow: var(--neon-glow);
+  }
+
+  .glow-cyber {
+    box-shadow: var(--cyber-glow);
+  }
+
+  .border-glow {
+    border: 1px solid hsla(155, 100%, 50%, 0.2);
+  }
+
+  .card-hover {
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px) perspective(1000px) rotateX(4deg);
+    box-shadow: 0 0 30px hsla(155, 100%, 50%, 0.1);
+    border-color: hsla(155, 100%, 50%, 0.3);
+  }
+}
+
+/* Scanline overlay */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    hsla(155, 100%, 50%, 0.005) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 100;
+}
+
+/* Terminal caret */
+@keyframes caret-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caret-blink 1s step-end infinite;
+}
+
+/* Glow mesh */
+.glow-mesh {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, hsla(155, 100%, 50%, 0.05) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.glow-mesh-cyber {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, hsla(220, 100%, 50%, 0.04) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* AboutMe component styles */
+.bg-grid-pattern {
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Rick and Morty style effects */
+.rick-brain {
+  background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f);
+  background-size: 400% 400%;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Hacker mask effects */
+.hacker-circuit {
+  background: 
+    linear-gradient(90deg, transparent 48%, rgba(0, 255, 255, 0.3) 48%, rgba(0, 255, 255, 0.3) 52%, transparent 52%),
+    linear-gradient(180deg, transparent 48%, rgba(0, 255, 255, 0.3) 48%, rgba(0, 255, 255, 0.3) 52%, transparent 52%);
+  background-size: 20px 20px;
+  animation: circuitFlow 2s linear infinite;
+}
+
+@keyframes circuitFlow {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 20px 0, 0 20px; }
+}
+
+/* Cyberpunk text effects */
+.cyber-text {
+  text-shadow: 
+    0 0 10px hsla(220, 100%, 50%, 0.5),
+    0 0 20px hsla(220, 100%, 50%, 0.3),
+    0 0 30px hsla(220, 100%, 50%, 0.2);
+}
+
+/* GTA 6 style scroll effects */
+.gta-scroll-container {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.gta-scroll-element {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
